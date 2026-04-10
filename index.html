@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Me Get a New Car</title>
+  <style>
+    :root{
+      --bg:#050805;
+      --panel:#0c120c;
+      --panel2:#101810;
+      --green:#ff2b2b;
+      --green2:#0bbf4f;
+      --text:#eaffef;
+      --muted:#9db7a3;
+      --border:rgba(255,43,43,0.22);
+      --shadow:0 0 28px rgba(255,43,43,0.18);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,43,43,0.12), transparent 25%),
+        linear-gradient(180deg, #030503, #070b07 35%, #050805 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      width:min(980px, 92%);
+      margin:0 auto;
+    }
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      padding:22px 0 34px;
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .brand{
+      font-weight:800;
+      font-size:1rem;
+      letter-spacing:1px;
+      color:var(--green);
+      text-transform:uppercase;
+    }
+
+    .mini-badge{
+      padding:8px 12px;
+      border:1px solid var(--border);
+      background:rgba(255,43,43,0.07);
+      border-radius:999px;
+      color:var(--text);
+      font-size:.85rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+      align-items:center;
+    }
+
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    h1{
+      font-size:clamp(2.4rem, 7vw, 5rem);
+      line-height:.98;
+      margin:18px 0 10px;
+      letter-spacing:-1px;
+      text-transform:uppercase;
+    }
+
+    .accent{color:var(--green); text-shadow:0 0 14px rgba(255,43,43,.35);}
+
+    .sub{
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.6;
+      max-width:650px;
+      margin-bottom:20px;
+    }
+
+    .stats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin:20px 0 28px;
+    }
+
+    .stat{
+      flex:1 1 180px;
+      background:linear-gradient(180deg, rgba(13,20,13,.95), rgba(7,12,7,.98));
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+
+    .label{
+      color:var(--muted);
+      font-size:.85rem;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      margin-bottom:8px;
+    }
+
+    .value{
+      font-size:1.8rem;
+      font-weight:800;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      align-items:center;
+      margin-top:6px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 22px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:800;
+      transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn-main{
+      background:linear-gradient(180deg, var(--green), var(--green2));
+      color:#041006;
+      box-shadow:0 0 26px rgba(255,43,43,.28);
+    }
+    .btn-secondary{
+      border:1px solid var(--border);
+      color:var(--text);
+      background:rgba(255,43,43,.06);
+    }
+
+    .cash{
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(13,20,13,.96), rgba(7,12,7,.99));
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .meter{
+      width:100%;
+      height:14px;
+      border-radius:999px;
+      background:#0a130c;
+      border:1px solid var(--border);
+      overflow:hidden;
+      margin:10px 0 6px;
+    }
+
+    .meter-fill{
+      height:100%;
+      width:36%;
+      background:linear-gradient(90deg, var(--green2), var(--green));
+      box-shadow:0 0 18px rgba(255,43,43,.35);
+      border-radius:999px;
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.5;
+    }
+
+    .cars-zone{
+      position:relative;
+      min-height:410px;
+      border-radius:28px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,43,43,.13), transparent 22%),
+        linear-gradient(180deg, rgba(10,18,10,.98), rgba(6,10,6,.98));
+      border:1px solid var(--border);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .glow{
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:rgba(255,43,43,.12);
+      filter:blur(40px);
+      animation:pulse 4s ease-in-out infinite;
+    }
+    .g1{top:-40px; left:-20px}
+    .g2{right:-20px; bottom:10px; animation-delay:1.2s}
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:.75}
+      50%{transform:scale(1.18); opacity:.35}
+    }
+
+    .road{
+      position:absolute;
+      left:0; right:0; bottom:62px;
+      height:6px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      opacity:.35;
+    }
+
+    .road::after{
+      content:"";
+      position:absolute;
+      left:-30%;
+      top:2px;
+      width:160%;
+      height:2px;
+      background:repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        rgba(255,43,43,.72) 18px 44px
+      );
+      animation:dash 1.4s linear infinite;
+    }
+
+    @keyframes dash{
+      from{transform:translateX(0)}
+      to{transform:translateX(-140px)}
+    }
+
+    .car{
+      position:absolute;
+      font-size:4.2rem;
+      filter:drop-shadow(0 0 14px rgba(255,43,43,.35));
+      white-space:nowrap;
+      animation:drive 8s linear infinite;
+    }
+
+    .car span{
+      display:inline-block;
+      font-size:1rem;
+      color:var(--green);
+      vertical-align:middle;
+      margin-left:10px;
+      letter-spacing:2px;
+      font-weight:800;
+    }
+
+    .car1{top:70px; animation-duration:10s}
+    .car2{top:180px; animation-duration:8s; animation-delay:-2.5s}
+    .car3{top:290px; animation-duration:12s; animation-delay:-5s}
+
+    @keyframes drive{
+      0%{transform:translateX(-140%)}
+      100%{transform:translateX(150%)}
+    }
+
+    .section{
+      padding:22px 0 58px;
+    }
+
+    .section-title{
+      font-size:1.6rem;
+      margin:0 0 14px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .section-title .accent{font-size:inherit}
+
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    @media (max-width: 860px){
+      .two{grid-template-columns:1fr}
+    }
+
+    .list{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .donor-list{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .donor{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      padding:13px 14px;
+      border-radius:14px;
+      background:rgba(255,43,43,.04);
+      border:1px solid rgba(255,43,43,.12);
+    }
+
+    .donor-name{
+      font-weight:700;
+    }
+
+    .donor-amt{
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .note{
+      margin-top:18px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255, 208, 0, .07);
+      border:1px solid rgba(255, 208, 0, .18);
+      color:#f7f0c2;
+      line-height:1.55;
+    }
+
+    .footer{
+      padding:22px 0 34px;
+      color:var(--muted);
+      font-size:.92rem;
+      text-align:center;
+    }
+
+    code{
+      color:var(--green);
+      background:rgba(255,43,43,.08);
+      padding:2px 6px;
+      border-radius:6px;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">Car Fund</div>
+        
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="mini-badge">Help me get a new car</div>
+          <h1>Fuel the dream.<br><span class="accent">Help me get my next ride.</span></h1>
+          <p class="sub">
+            Every donation helps me get closer to a new car. If you want to support me, tap the green button below and send directly to my Cash App.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Raised so far</div>
+              <div class="value" id="raisedAmount">$6,532</div>
+            </div>
+            <div class="stat">
+              <div class="label">Supporters</div>
+              <div class="value" id="supporterCount">48</div>
+            </div>
+            <div class="stat">
+              <div class="label">Goal</div>
+              <div class="value" id="goalAmount">$90,000</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="label">Progress</div>
+            <div class="meter"><div class="meter-fill" id="meterFill" style="width:7.26%;"></div></div>
+            <div class="small" id="progressText">7.26%</div>
+
+            <div class="cta-row">
+              <a class="btn btn-main" href="https://cash.app/$the0gedp" target="_blank" rel="noopener noreferrer">
+                Donate on Cash App
+              </a>
+              <a class="btn btn-secondary" href="#updates">See recent support</a>
+            </div>
+
+            <p class="small" style="margin-top:16px;">
+              Cash App: <span class="cash">$the0gedp</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="cars-zone" aria-label="Animated car graphics">
+          <div class="glow g1"></div>
+          <div class="glow g2"></div>
+          <div class="car car1">🏎️ <span>TRACKHAWK ENERGY</span></div>
+          <div class="car car2">🚙 <span>FAST • LOUD • CLEAN</span></div>
+          <div class="car car3">🏁 <span>NEXT CAR LOADING</span></div>
+          <div class="road"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="wrap">
+      <div class="two">
+        <div class="card">
+          <h2 class="section-title">Recent <span class="accent">Support</span></h2>
+          <p class="small">
+            Update these names and amounts anytime in the HTML. These are placeholders and should only reflect real support.
+          </p>
+
+          <div class="donor-list" id="donorList">
+            <div class="donor"><span class="donor-name">Alex</span><span class="donor-amt">$50</span></div>
+            <div class="donor"><span class="donor-name">Jordan</span><span class="donor-amt">$20</span></div>
+            <div class="donor"><span class="donor-name">Taylor</span><span class="donor-amt">$100</span></div>
+            <div class="donor"><span class="donor-name">Chris</span><span class="donor-amt">$10</span></div>
+            <div class="donor"><span class="donor-name">Sam</span><span class="donor-amt">$25</span></div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Trackhawk <span class="accent">Inspiration</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738" style="width:100%;border-radius:16px;border:1px solid rgba(255,43,43,.2);" />
+      <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2" style="width:100%;border-radius:16px;border:1px solid rgba(255,43,43,.2);" />
+      <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb" style="width:100%;border-radius:16px;border:1px solid rgba(255,43,43,.2);" />
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+    Built as a single HTML file for GitHub Pages.
+  </div>
+
+  
+</body>
+</html>
